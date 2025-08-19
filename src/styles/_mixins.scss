@@ -1,0 +1,125 @@
+@use "./variables" as v;
+
+@mixin card($padding: v.$space-xl) {
+  background: rgba(v.$white, 0.98);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(v.$neutral-200, 0.8);
+  border-radius: v.$radius-lg;
+  box-shadow: v.$shadow-lg;
+  padding: $padding;
+}
+
+@mixin focus-ring($color: v.$primary-500) {
+  outline: none;
+  border-color: $color;
+  box-shadow: 0 0 0 3px rgba($color, 0.12);
+  transition: border-color v.$transition-fast, box-shadow v.$transition-fast;
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: v.$space-sm;
+  padding: v.$space-md v.$space-xl;
+  border: none;
+  border-radius: v.$radius-md;
+  font-family: v.$font-primary;
+  font-size: 1rem;
+  font-weight: v.$font-weight-semibold;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all v.$transition-normal;
+  user-select: none;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: v.$primary-600;
+  color: v.$white;
+  box-shadow: v.$shadow-sm;
+
+  &:hover:not(:disabled) {
+    background: v.$primary-700;
+    box-shadow: v.$shadow-md;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    background: v.$primary-800;
+    transform: translateY(0);
+    box-shadow: v.$shadow-sm;
+  }
+
+  &:focus {
+    @include focus-ring(v.$primary-500);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: v.$secondary-600;
+  color: v.$white;
+  box-shadow: v.$shadow-sm;
+
+  &:hover:not(:disabled) {
+    background: v.$secondary-700;
+    box-shadow: v.$shadow-md;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    background: v.$secondary-800;
+    transform: translateY(0);
+    box-shadow: v.$shadow-sm;
+  }
+
+  &:focus {
+    @include focus-ring(v.$secondary-500);
+  }
+}
+
+@mixin input-base {
+  width: 100%;
+  padding: v.$space-md;
+  border: 2px solid v.$neutral-300;
+  border-radius: v.$radius-md;
+  font-family: v.$font-primary;
+  font-size: 1rem;
+  background: v.$white;
+  transition: all v.$transition-normal;
+
+  &::placeholder {
+    color: v.$neutral-400;
+  }
+
+  &:focus {
+    @include focus-ring(v.$primary-500);
+  }
+
+  &:invalid {
+    border-color: v.$error;
+
+    &:focus {
+      @include focus-ring(v.$error);
+    }
+  }
+}
+
+@mixin button-base {
+  padding: 15px 24px;
+  border: none;
+  border-radius: v.$radius-md;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

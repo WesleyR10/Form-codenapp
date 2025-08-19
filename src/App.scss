@@ -1,0 +1,53 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: v.$space-md;
+
+  .app-container {
+    @include m.card(v.$space-2xl);
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .app-header {
+    text-align: center;
+    margin-bottom: v.$space-xl;
+
+    h1 {
+      color: v.$primary-700;
+      font-size: 2rem;
+      font-weight: v.$font-weight-bold;
+      margin-bottom: v.$space-sm;
+      letter-spacing: -0.025em;
+    }
+
+    p {
+      color: v.$neutral-600;
+      font-size: 0.875rem;
+      font-weight: v.$font-weight-medium;
+    }
+  }
+
+  .app-main {
+    margin-top: v.$space-lg;
+  }
+}
+
+@media (max-width: 640px) {
+  .App {
+    padding: v.$space-sm;
+
+    .app-container {
+      padding: v.$space-xl;
+    }
+
+    .app-header h1 {
+      font-size: 1.75rem;
+    }
+  }
+}

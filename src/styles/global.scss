@@ -1,0 +1,191 @@
+@use "./variables" as v;
+@use "./mixins" as m;
+
+// === RESET E BASE ===
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: v.$font-primary;
+  font-weight: v.$font-weight-normal;
+  color: v.$neutral-900;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  // Background animado moderno
+  background: linear-gradient(135deg, v.$neutral-50 0%, v.$primary-50 100%);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(v.$primary-200, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(v.$secondary-200, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(v.$primary-100, 0.2) 0%, transparent 50%);
+    animation: backgroundFloat 20s ease-in-out infinite;
+    z-index: -2;
+  }
+
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 60% 70%, rgba(v.$secondary-300, 0.2) 0%, transparent 40%),
+      radial-gradient(circle at 90% 10%, rgba(v.$primary-300, 0.15) 0%, transparent 40%);
+    animation: backgroundFloat 25s ease-in-out infinite reverse;
+    z-index: -1;
+  }
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+// === ANIMAÇÕES DO BACKGROUND ===
+@keyframes backgroundFloat {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.6;
+  }
+
+  25% {
+    transform: translate(-20px, -30px) rotate(1deg) scale(1.05);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translate(20px, -20px) rotate(-1deg) scale(0.95);
+    opacity: 0.7;
+  }
+
+  75% {
+    transform: translate(-10px, 20px) rotate(0.5deg) scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+// === PARTÍCULAS FLUTUANTES ===
+.floating-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(v.$primary-400, 0.4);
+    border-radius: 50%;
+    animation: particleFloat 15s linear infinite;
+
+    &:nth-child(2n) {
+      background: rgba(v.$secondary-400, 0.3);
+      animation-duration: 20s;
+      animation-delay: -5s;
+    }
+
+    &:nth-child(3n) {
+      background: rgba(v.$primary-300, 0.2);
+      animation-duration: 25s;
+      animation-delay: -10s;
+    }
+
+    &:nth-child(4n) {
+      width: 2px;
+      height: 2px;
+      background: rgba(v.$secondary-300, 0.5);
+      animation-duration: 18s;
+      animation-delay: -3s;
+    }
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-100px) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+// === UTILITÁRIOS ===
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: v.$space-xl v.$space-md;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// === RESPONSIVIDADE ===
+@media (max-width: 768px) {
+
+  body::before,
+  body::after {
+    animation-duration: 15s, 18s;
+  }
+
+  .floating-particles .particle {
+    animation-duration: 12s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  body::before,
+  body::after,
+  .floating-particles .particle {
+    animation: none;
+  }
+}

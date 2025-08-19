@@ -1,0 +1,145 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.form-container {
+  width: 100%;
+}
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-lg;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+
+  label {
+    font-weight: v.$font-weight-semibold;
+    color: v.$neutral-800;
+    font-size: 0.875rem;
+
+    &::after {
+      content: ' *';
+      color: v.$error;
+    }
+  }
+}
+
+.form-control {
+  @include m.input-base;
+}
+
+.error-message {
+  color: v.$error;
+  font-weight: v.$font-weight-medium;
+  font-size: 0.8125rem;
+  display: flex;
+  align-items: center;
+  gap: v.$space-xs;
+
+  &::before {
+    content: '⚠️';
+    font-size: 0.75rem;
+  }
+}
+
+.btn {
+  &.btn-primary {
+    @include m.button-primary;
+  }
+
+  &.btn-submit {
+    margin-top: v.$space-md;
+    width: 100%;
+  }
+}
+
+.success-container {
+  text-align: center;
+  animation: fadeInUp 0.6s ease-out;
+
+  .success-icon {
+    font-size: 3rem;
+    margin-bottom: v.$space-lg;
+    animation: bounceIn 0.8s ease-out 0.2s both;
+  }
+
+  h2 {
+    color: v.$success;
+    font-size: 1.5rem;
+    font-weight: v.$font-weight-bold;
+    margin-bottom: v.$space-lg;
+  }
+
+  .success-details {
+    background: rgba(v.$success, 0.05);
+    border: 1px solid rgba(v.$success, 0.2);
+    border-left: 4px solid v.$success;
+    padding: v.$space-lg;
+    border-radius: v.$radius-md;
+    margin-bottom: v.$space-xl;
+    text-align: left;
+
+    p {
+      margin: v.$space-xs 0;
+      color: v.$neutral-700;
+
+      strong {
+        color: v.$success;
+        font-weight: v.$font-weight-semibold;
+      }
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .registration-form {
+    gap: v.$space-md;
+  }
+  
+  .form-group {
+    gap: 6px;
+  }
+  
+  .success-container {
+    .success-icon {
+      font-size: 2.5rem;
+    }
+    
+    h2 {
+      font-size: 1.25rem;
+    }
+  }
+}
